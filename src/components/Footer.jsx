@@ -19,6 +19,7 @@ export default function Footer() {
         </div>
         <nav className="footer__nav" aria-label="Rodapé">
           {nav.map((n) => <a key={n.id} href={`#${n.id}`}>{n.label}</a>)}
+          <a href="/treinar/">Treinar</a>
         </nav>
         <div className="footer__social">
           <a href={whatsappLink()} target="_blank" rel="noreferrer">WhatsApp</a>

@@ -1,0 +1,11 @@
+.staff { width: 100%; height: auto; display: block; }
+.staff__line { stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.2; }
+.staff__clef { font: 62px 'Segoe UI Symbol', 'Noto Music', 'Apple Symbols', serif; fill: #fff; }
+.staff__note { fill: #fff; }
+.staff__acc { font: 700 17px var(--text); fill: #fff; }
+.staff__name { font: 600 13px var(--text); fill: var(--muted); }
+.staff__empty { font: 500 15px var(--text); fill: var(--muted); }
+.staff__col.is-fresh .staff__note { fill: var(--orange); }
+.staff__col.is-fresh .staff__name { fill: var(--orange); }
+.staff__col.is-fresh { animation: colIn 0.3s var(--ease); }
+@keyframes colIn { from { opacity: 0; transform: translateY(-6px); } }

@@ -34,6 +34,7 @@ export default function Header() {
           {nav.map((n) => (
             <a key={n.id} href={`#${n.id}`} className={active === n.id ? 'is-active' : ''} onClick={() => setOpen(false)}>{n.label}</a>
           ))}
+          <a href="/treinar/" className="header__train">Treinar</a>
         </nav>
         <a href={whatsappLink()} target="_blank" rel="noreferrer" className="btn btn--primary header__cta" data-magnetic>Agendar aula</a>
         <button className="header__burger" aria-label={open ? 'Fechar menu' : 'Abrir menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -44,6 +45,7 @@ export default function Header() {
         {nav.map((n, i) => (
           <a key={n.id} href={`#${n.id}`} style={{ '--i': i }} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>{n.label}</a>
         ))}
+        <a href="/treinar/" style={{ '--i': nav.length }} tabIndex={open ? 0 : -1}>Treinar online</a>
         <a href={whatsappLink()} target="_blank" rel="noreferrer" className="btn btn--primary" tabIndex={open ? 0 : -1}>Agendar aula experimental</a>
       </div>
     </header>

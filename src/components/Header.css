@@ -40,3 +40,6 @@
   .header__cta { display: none; }
   .header__name small { display: none; }
 }
+
+.header__nav a.header__train { display: inline-flex; align-items: center; gap: 8px; color: #fff; border: 1px solid rgba(255, 106, 26, 0.5); margin-left: 6px; }
+.header__nav a.header__train::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 10px var(--orange); }

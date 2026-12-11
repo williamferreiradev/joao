@@ -1,0 +1,17 @@
+const s = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }
+
+export const IconFree = () => (<svg viewBox="0 0 24 24" {...s}><path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="17" cy="16" r="3" /></svg>)
+export const IconChord = () => (<svg viewBox="0 0 24 24" {...s}><circle cx="12" cy="6" r="2.5" /><circle cx="12" cy="12" r="2.5" /><circle cx="12" cy="18" r="2.5" /><path d="M16 6h4M16 12h4M16 18h4M4 6h4M4 12h4M4 18h4" /></svg>)
+export const IconField = () => (<svg viewBox="0 0 24 24" {...s}><path d="M4 20V14M8 20v-9M12 20V8M16 20v-6M20 20V4" /></svg>)
+export const IconScale = () => (<svg viewBox="0 0 24 24" {...s}><path d="M3 19h4v-4h4v-4h4V7h4V3" /></svg>)
+export const IconProg = () => (<svg viewBox="0 0 24 24" {...s}><rect x="3" y="5" width="7" height="6" rx="1.5" /><rect x="14" y="5" width="7" height="6" rx="1.5" /><rect x="3" y="14" width="7" height="6" rx="1.5" /><rect x="14" y="14" width="7" height="6" rx="1.5" /><path d="M10 8h4M17.5 11v3M14 17h-4" /></svg>)
+export const IconPlay = () => (<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" /></svg>)
+export const IconStop = () => (<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" /></svg>)
+export const IconRec = () => (<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6.5" /></svg>)
+export const IconTrash = () => (<svg viewBox="0 0 24 24" {...s}><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>)
+export const IconEar = () => (<svg viewBox="0 0 24 24" {...s}><path d="M6 8.5a6 6 0 1 1 12 0c0 3.5-3 4.5-3 7.5a3.5 3.5 0 0 1-6.5 1.8" /><path d="M9 9a3 3 0 0 1 6 0" /></svg>)
+export const IconBulb = () => (<svg viewBox="0 0 24 24" {...s}><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z" /></svg>)
+export const IconSkip = () => (<svg viewBox="0 0 24 24" {...s}><path d="M5 5l9 7-9 7V5ZM18 5v14" /></svg>)
+export const IconRestart = () => (<svg viewBox="0 0 24 24" {...s}><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>)
+export const IconBack = () => (<svg viewBox="0 0 24 24" {...s}><path d="M19 12H5M11 6l-6 6 6 6" /></svg>)
+export const IconShuffle = () => (<svg viewBox="0 0 24 24" {...s}><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" /></svg>)
