@@ -35,27 +35,87 @@ export function useComputerKeys() {
   return [octave, setOctave]
 }
 
+// Teclado MIDI: pede permissão no clique, lista os aparelhos, reconecta sozinho
+// ao plugar/desplugar e envia notas com força (velocity) e pedal de sustain.
+// status: unsupported | insecure | idle | asking | denied | nodevice | on
 export function useMidi() {
-  const [status, setStatus] = useState({ state: 'searching', name: '' })
-  useEffect(() => {
-    if (!navigator.requestMIDIAccess) { setStatus({ state: 'unsupported', name: '' }); return }
-    let access
-    const bind = () => {
-      const inputs = [...access.inputs.values()]
-      setStatus(inputs.length ? { state: 'on', name: inputs[0].name } : { state: 'off', name: '' })
-      inputs.forEach((input) => {
-        input.onmidimessage = ({ data: [cmd, note, vel] }) => {
-          const type = cmd & 0xf0
-          if (type === 0x90 && vel > 0) emit('noteon', { midi: note, source: 'midi', velocity: vel / 127 })
-          else if (type === 0x80 || (type === 0x90 && vel === 0)) emit('noteoff', { midi: note, source: 'midi' })
-        }
-      })
+  const [status, setStatus] = useState(() => (!window.isSecureContext ? 'insecure' : navigator.requestMIDIAccess ? 'idle' : 'unsupported'))
+  const [devices, setDevices] = useState([])
+  const [selected, setSelected] = useState('all')
+  const [sustain, setSustain] = useState(false)
+  const [last, setLast] = useState(null) // { midi, velocity, t }
+  const access = useRef(null)
+  const sel = useRef('all')
+  sel.current = selected
+
+  const onMessage = (input) => (e) => {
+    if (sel.current !== 'all' && sel.current !== input.id) return
+    const [cmd, a = 0, b = 0] = e.data
+    const type = cmd & 0xf0
+    if (type === 0x90 && b > 0) {
+      const velocity = Math.max(0.12, (b / 127) ** 0.8)
+      emit('noteon', { midi: a, source: 'midi', velocity })
+      setLast({ midi: a, velocity: b, t: performance.now(), device: input.name })
+    } else if (type === 0x80 || (type === 0x90 && b === 0)) {
+      emit('noteoff', { midi: a, source: 'midi' })
+    } else if (type === 0xb0 && a === 64) {
+      const on = b >= 64
+      setSustain(on)
+      emit('sustain', { on })
+    } else if (type === 0xb0 && (a === 123 || a === 120)) {
+      emit('allnotesoff', {})
     }
-    navigator.requestMIDIAccess().then((a) => { access = a; bind(); a.onstatechange = bind })
-      .catch(() => setStatus({ state: 'denied', name: '' }))
-    return () => { if (access) access.onstatechange = null }
+  }
+
+  const bind = () => {
+    const inputs = [...access.current.inputs.values()].filter((i) => i.state !== 'disconnected')
+    inputs.forEach((i) => { i.onmidimessage = onMessage(i) })
+    setDevices(inputs.map((i) => ({ id: i.id, name: i.name || 'Teclado MIDI', maker: i.manufacturer || '' })))
+    setStatus(inputs.length ? 'on' : 'nodevice')
+    if (sel.current !== 'all' && !inputs.some((i) => i.id === sel.current)) setSelected('all')
+  }
+
+  const connect = async () => {
+    if (!navigator.requestMIDIAccess || !window.isSecureContext) return
+    setStatus('asking')
+    try {
+      const a = await navigator.requestMIDIAccess({ sysex: false })
+      access.current = a
+      a.onstatechange = bind
+      bind()
+      try { localStorage.setItem('tr-midi', '1') } catch { /* sem armazenamento */ }
+    } catch {
+      setStatus('denied')
+    }
+  }
+
+  // se a permissão já foi dada antes, conecta sem perguntar
+  useEffect(() => {
+    if (!navigator.requestMIDIAccess || !window.isSecureContext) return
+    let perm
+    const check = async () => {
+      try {
+        perm = await navigator.permissions.query({ name: 'midi' })
+        if (perm.state === 'granted') connect()
+        else if (perm.state === 'denied') setStatus('denied')
+        perm.onchange = () => { if (perm.state === 'granted') connect(); else if (perm.state === 'denied') setStatus('denied') }
+      } catch {
+        let saved = false
+        try { saved = localStorage.getItem('tr-midi') === '1' } catch { /* sem armazenamento */ }
+        if (saved) connect()
+      }
+    }
+    check()
+    return () => {
+      if (perm) perm.onchange = null
+      if (access.current) {
+        access.current.onstatechange = null
+        access.current.inputs.forEach((i) => { i.onmidimessage = null })
+      }
+    }
   }, [])
-  return status
+
+  return { status, devices, selected, setSelected, connect, sustain, last }
 }
 
 // looper estilo pedal: grava, toca em loop, para e limpa

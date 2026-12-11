@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { playNote } from '../lib/synth.js'
 import { useBus } from './bus.js'
 import { useComputerKeys, useLooper, useMidi } from './inputs.js'
@@ -43,6 +43,7 @@ export default function TreinarApp() {
   const midi = useMidi()
   const looper = useLooper()
   const width = useWidth()
+  const base = (octave + 1) * 12
 
   useEffect(() => {
     const on = () => setMode(fromHash())
@@ -51,20 +52,38 @@ export default function TreinarApp() {
   }, [])
   useEffect(() => { const id = setInterval(() => tick((t) => t + 1), 1000); return () => clearInterval(id) }, [])
 
+  // vozes do teclado MIDI: seguram enquanto a tecla está apertada; o pedal de sustain prende o som
+  const voices = useRef(new Map())
+  const midiDown = useRef(new Set())
+  const pedal = useRef(false)
+  const releaseVoice = (m) => { voices.current.get(m)?.release(); voices.current.delete(m) }
+
   useBus('noteon', ({ midi: m, velocity, source }) => {
-    playNote(m, velocity ?? 0.8)
+    if (source === 'midi') {
+      releaseVoice(m)
+      midiDown.current.add(m)
+      voices.current.set(m, playNote(m, velocity ?? 0.8, 0, true))
+      if (width < 700 && (m < base || m > base + 12)) setOctave(Math.min(6, Math.max(2, Math.floor(m / 12) - 1)))
+    } else playNote(m, velocity ?? 0.8)
     setHeld((h) => new Set(h).add(m))
     setNotes((n) => [...n.slice(-40), { midi: m, t: performance.now() }])
     if (source !== 'loop') setSession((s) => ({ count: s.count + 1, start: s.start || Date.now() }))
   })
-  useBus('noteoff', ({ midi: m }) => setHeld((h) => { const n = new Set(h); n.delete(m); return n }))
+  useBus('noteoff', ({ midi: m, source }) => {
+    if (source === 'midi') { midiDown.current.delete(m); if (!pedal.current) releaseVoice(m) }
+    setHeld((h) => { const n = new Set(h); n.delete(m); return n })
+  })
+  useBus('sustain', ({ on }) => {
+    pedal.current = on
+    if (!on) [...voices.current.keys()].forEach((m) => { if (!midiDown.current.has(m)) releaseVoice(m) })
+  })
+  useBus('allnotesoff', () => { [...voices.current.keys()].forEach(releaseVoice); midiDown.current.clear(); setHeld(new Set()) })
 
   const pick = (id) => { history.replaceState(null, '', `#${id}`); setMode(id); setMarks({}) }
   const current = MODES.find((m) => m.id === mode)
   const Comp = current.Comp
 
   // faixa do teclado conforme a largura da tela
-  const base = (octave + 1) * 12
   const [from, to] = width >= 1200 ? [48, 84] : width >= 700 ? [60, 84] : [base, base + 12]
   const mins = session.start ? Math.floor((Date.now() - session.start) / 60000) : 0
   const secs = session.start ? Math.floor((Date.now() - session.start) / 1000) % 60 : 0
