@@ -1,0 +1,18 @@
+.students__profiles { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.students__profile { padding: 26px 24px; border-radius: var(--radius); background: var(--bg-3); border: 1px solid var(--line); transition: transform 0.35s var(--ease), border-color 0.35s; }
+.students__profile:hover { transform: translateY(-6px); border-color: rgba(255, 106, 26, 0.5); }
+.students__num { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 22px; border-radius: 12px; background: var(--orange-soft); color: var(--orange); font-family: var(--display); font-variation-settings: 'wdth' 120; font-weight: 900; font-size: 24px; }
+.students__profile p { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+.students__journey { margin-top: clamp(56px, 8vw, 96px); padding: clamp(28px, 4vw, 48px); border-radius: 24px; background: #0a0a0a; border: 1px solid var(--line); }
+.students__jtitle { font-size: clamp(24px, 2.6vw, 34px); margin-bottom: 32px; }
+.students__track { list-style: none; padding: 0; margin: 0; display: grid; gap: 24px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.students__when { font-family: var(--display); font-variation-settings: 'wdth' 118; font-weight: 850; font-size: 22px; color: var(--orange); }
+.students__bar { display: block; height: 8px; margin: 14px 0; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.students__bar i { display: block; height: 100%; width: calc(var(--p) * 100%); border-radius: inherit; background: linear-gradient(90deg, #ff9a5c, var(--orange)); box-shadow: 0 0 16px var(--orange); }
+.students__track p { margin: 0; color: rgba(255, 255, 255, 0.8); font-size: 15px; }
+@media (max-width: 1000px) { .students__profiles, .students__track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .students__profiles, .students__track { grid-template-columns: minmax(0, 1fr); } }
+.reveal-on .students__track li .students__bar i { width: 0; transition: width 1.6s var(--ease) 0.3s; }
+.reveal-on .students__track li.is-in .students__bar i { width: calc(var(--p) * 100%); }
+.students__num { transition: transform 0.5s var(--ease), background 0.3s, color 0.3s; }
+.students__profile:hover .students__num { transform: rotate(-8deg) scale(1.1); background: var(--orange); color: #0a0a0a; }

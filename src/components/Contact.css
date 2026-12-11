@@ -1,0 +1,20 @@
+.contact__box { display: grid; gap: clamp(32px, 5vw, 64px); grid-template-columns: minmax(0, 1fr); padding: clamp(28px, 5vw, 64px); border-radius: 28px; background: radial-gradient(120% 120% at 0% 0%, rgba(255, 106, 26, 0.22), transparent 55%), var(--bg-2); border: 1px solid var(--line); }
+@media (min-width: 960px) { .contact__box { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.contact__copy .lead { margin-top: 20px; }
+.contact__links { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 12px; }
+.contact__links a { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; overflow-wrap: anywhere; transition: color 0.2s; }
+.contact__links a:hover { color: var(--orange); }
+.contact__links svg { width: 22px; height: 22px; color: var(--orange); flex: none; }
+.contact__form { display: grid; gap: 10px; padding: clamp(22px, 3vw, 34px); border-radius: 22px; background: #0a0a0a; border: 1px solid var(--line); }
+.contact__form > label, .contact__form legend { font-weight: 600; font-size: 15px; margin-top: 8px; }
+.contact__form label span { color: var(--muted); font-weight: 400; }
+.contact__form fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+.contact__form input:not([type='radio']), .contact__form textarea { width: 100%; font: 16px var(--text); color: #fff; background: var(--bg-3); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 12px; padding: 14px 16px; resize: vertical; transition: border-color 0.2s, box-shadow 0.2s; }
+.contact__form input:focus, .contact__form textarea:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 4px rgba(255, 106, 26, 0.18); }
+.contact__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.contact__chips label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16); font-size: 15px; cursor: pointer; transition: all 0.2s; }
+.contact__chips label:hover { border-color: rgba(255, 255, 255, 0.4); }
+.contact__chips label.is-on { background: var(--orange); border-color: var(--orange); color: #0a0a0a; font-weight: 650; }
+.contact__chips label:focus-within { outline: 2px solid var(--orange); outline-offset: 2px; }
+.contact__chips input { position: absolute; opacity: 0; pointer-events: none; }
+.contact__form .btn { margin-top: 12px; }

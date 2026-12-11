@@ -1,0 +1,6 @@
+.marquee-wrap { overflow: hidden; padding-block: 16px; margin-top: -6px; position: relative; z-index: 2; }
+.marquee { overflow: hidden; background: var(--orange); color: #0a0a0a; padding: 18px 0; transform: rotate(-1.2deg); margin: 0 -2vw; width: calc(100% + 4vw); }
+.marquee__track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+.marquee span { font-family: var(--display); font-variation-settings: 'wdth' 120; font-weight: 850; font-size: clamp(20px, 2.4vw, 30px); white-space: nowrap; display: flex; align-items: center; }
+.marquee span::after { content: ''; width: 12px; height: 22px; margin: 0 28px; border-radius: 2px; background: #0a0a0a; }
+@keyframes marquee { to { transform: translateX(-50%); } }

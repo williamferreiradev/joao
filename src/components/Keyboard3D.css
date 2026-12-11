@@ -1,0 +1,10 @@
+.kb3d { position: relative; width: 100%; }
+.kb3d__stage { position: relative; width: 100%; height: clamp(240px, 40vh, 440px); touch-action: pan-y; }
+.kb3d__stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+.kb3d__hint { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; font-size: 14px; color: rgba(255, 255, 255, 0.7); text-align: center; }
+.kb3d__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 0 rgba(255, 106, 26, 0.7); animation: kbPulse 1.8s infinite; }
+.kb3d__keys { display: inline-flex; align-items: center; gap: 4px; }
+.kb3d kbd { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 5px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.22); border-bottom-width: 2px; font: 600 12px var(--text); color: #fff; background: rgba(255, 255, 255, 0.06); }
+@keyframes kbPulse { 70% { box-shadow: 0 0 0 10px rgba(255, 106, 26, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 106, 26, 0); } }
+@media (hover: none) { .kb3d__keys { display: none; } }
+@media (max-width: 700px) { .kb3d__stage { height: clamp(200px, 62vw, 420px); } }
